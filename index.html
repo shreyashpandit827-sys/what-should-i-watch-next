@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What Should I Watch Next</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand-header">
+        <h1>What Should I Watch Next</h1>
+        <p>
+          A shadow agent that studies your taste, asks 5-10 questions, and ranks your
+          next obsessions.
+        </p>
+      </header>
+
+      <section class="agent-card">
+        <div class="shadow-agent" aria-hidden="true">
+          <div class="shadow-face"></div>
+          <div class="shadow-eyes">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="conversation-panel">
+          <p class="agent-label">Shadow Agent</p>
+          <h2 id="question-text" class="question-text"></h2>
+          <p id="progress-text" class="progress-text"></p>
+          <div id="options" class="options-grid" role="group" aria-label="Answer options"></div>
+          <button id="restart-btn" class="restart-btn" hidden>Retake quiz</button>
+        </div>
+      </section>
+
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
