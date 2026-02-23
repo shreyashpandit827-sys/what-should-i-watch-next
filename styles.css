@@ -1,0 +1,253 @@
+:root {
+  --bg: #090b14;
+  --panel: #121624;
+  --panel-alt: #181d30;
+  --text: #e9edff;
+  --muted: #96a0c8;
+  --accent: #8f7dff;
+  --accent-glow: #b5a6ff;
+  --ok: #49d4a8;
+  --danger: #ff5e81;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #171d34 0%, var(--bg) 50%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.brand-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 800;
+}
+
+.brand-header p {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  max-width: 700px;
+}
+
+.agent-card {
+  margin-top: 1.8rem;
+  padding: clamp(1.1rem, 2.5vw, 1.8rem);
+  border: 1px solid #2a3154;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(17, 22, 38, 0.96), rgba(13, 16, 31, 0.96));
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.shadow-agent {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 35%, #242a43, #0a0c12 68%);
+  box-shadow: inset 0 -20px 40px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+
+.shadow-face {
+  width: 60%;
+  height: 70%;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 50% 20%, #161b2b, #040507 72%);
+  filter: drop-shadow(0 0 18px rgba(143, 125, 255, 0.28));
+}
+
+.shadow-eyes {
+  position: absolute;
+  top: 40%;
+  display: flex;
+  gap: 1.4rem;
+}
+
+.shadow-eyes span {
+  width: 20px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-glow);
+  box-shadow: 0 0 16px var(--accent-glow);
+  animation: blink 5.5s infinite;
+}
+
+@keyframes blink {
+  0%,
+  46%,
+  54%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(0.16);
+    opacity: 0.25;
+  }
+}
+
+.agent-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent-glow);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.question-text {
+  margin: 0.5rem 0 0.35rem;
+  min-height: 3.8rem;
+  font-size: clamp(1.15rem, 2.1vw, 1.6rem);
+  line-height: 1.35;
+}
+
+.question-text.typing::after {
+  content: "▋";
+  display: inline-block;
+  margin-left: 0.1em;
+  animation: caret 0.8s steps(1, end) infinite;
+  color: var(--accent-glow);
+}
+
+@keyframes caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.progress-text {
+  color: var(--muted);
+  margin: 0;
+}
+
+.options-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.option-btn {
+  border: 1px solid #333d64;
+  background: #1a2038;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.78rem 0.8rem;
+  text-align: left;
+  font: inherit;
+  font-size: 0.93rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+}
+
+.option-btn:hover,
+.option-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: #212947;
+  outline: none;
+}
+
+.restart-btn {
+  margin-top: 1rem;
+  border: 1px solid #48568e;
+  background: transparent;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.results {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.result-card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1rem;
+  padding: 0.95rem;
+  border-radius: 16px;
+  border: 1px solid #2c355d;
+  background: linear-gradient(145deg, var(--panel), var(--panel-alt));
+}
+
+.result-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.result-meta h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+  color: #c4cef8;
+}
+
+.rank-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--ok), #1b8a67);
+  box-shadow: 0 0 12px rgba(73, 212, 168, 0.6);
+}
+
+.meta-line,
+.reason-line {
+  margin: 0.2rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .agent-card {
+    grid-template-columns: 1fr;
+  }
+
+  .shadow-agent {
+    max-width: 190px;
+  }
+
+  .result-card {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .result-card img {
+    height: 130px;
+  }
+}
